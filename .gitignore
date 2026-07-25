@@ -1,0 +1,31 @@
+# Environment variables
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Databases
+database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# Generated drafts
+data/drafts/
+
+# Downloaded/generated media
+data/assets/
+media/cache/
+media/downloads/
+
+# IDEs
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
