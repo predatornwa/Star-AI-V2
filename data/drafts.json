@@ -1581,5 +1581,160 @@
             "score": 87,
             "status": "found"
         }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 35,
+            "title": "AliExpress fined record \u20ac550m by EU for allowing sale of illegal goods",
+            "source": "BBC Technology",
+            "published": "Mon, 20 Jul 2026 15:22:54 GMT",
+            "url": "https://www.bbc.co.uk/news/articles/cp8714286dpo?at_medium=RSS&at_campaign=rss"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Regulation",
+            "importance": 85,
+            "summary": "The European Commission has fined AliExpress a record \u20ac550 million for failing to prevent the sale of illegal, unsafe, and fake products on its platform. A two-year investigation found that the retailer's detection systems were ineffective and product compliance checks were easily circumvented. AliExpress expressed disagreement with the decision, called the penalty disproportionate, and announced plans to appeal."
+        },
+        "entities": {
+            "people": [
+                "Henna Virkkunen",
+                "Elon Musk"
+            ],
+            "companies": [
+                "AliExpress",
+                "Alibaba",
+                "Shein",
+                "Temu",
+                "X"
+            ],
+            "products": [],
+            "organizations": [
+                "European Commission",
+                "EU"
+            ],
+            "places": [
+                "Europe"
+            ]
+        },
+        "social": {
+            "x": "The EU has fined AliExpress a record \u20ac550m for failing to stop the sale of illegal and unsafe goods under the Digital Services Act. AliExpress called the fine disproportionate and announced it will appeal.",
+            "instagram": "The European Commission has issued a record \u20ac550m fine against online retail platform AliExpress for failing to prevent the sale of illegal, unsafe, and counterfeit products. A two-year EU investigation found that detection systems failed to work properly. AliExpress disagrees with the ruling, calling the fine disproportionate, and plans to appeal.",
+            "facebook": "The European Union has fined AliExpress a record \u20ac550 million after an investigation revealed the retail platform failed to prevent the sale of illegal and dangerous items, including fake clothing and unsafe toys. AliExpress disagrees with the decision and plans to appeal the penalty imposed under the Digital Services Act.",
+            "linkedin": "The European Commission has imposed a record \u20ac550 million fine on AliExpress under the Digital Services Act following a two-year investigation into the sale of illegal and harmful goods. The regulator found that detection systems and compliance checks were ineffective. AliExpress has disputed the ruling as disproportionate and confirmed it will appeal."
+        },
+        "hashtags": [
+            "AliExpress",
+            "EuropeanUnion",
+            "DigitalServicesAct",
+            "EULaw",
+            "TechRegulation"
+        ],
+        "media": {
+            "provider": "Wikimedia",
+            "type": "image",
+            "query": "AliExpress Alibaba",
+            "title": "20220927 AliExpress parcel machine in Tomasz\u00f3w Mazowiecki, Poland.jpg",
+            "description": "Automat paczkowy AliExpress w Tomaszowie Mazowieckim, woj. \u0142\u00f3dzkie",
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/20220927_AliExpress_parcel_machine_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/20220927_AliExpress_parcel_machine_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg/1920px-20220927_AliExpress_parcel_machine_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:20220927_AliExpress_parcel_machine_in_Tomasz%C3%B3w_Mazowiecki,_Poland.jpg",
+            "mime_type": "image/jpeg",
+            "width": 2560,
+            "height": 1536,
+            "license": "CC0",
+            "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+            "credit": "WrS.tm.pl",
+            "score": 90,
+            "status": "found"
+        }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 36,
+            "title": "Science Corporation\u2019s vision-restoring chip wins EU approval",
+            "source": "TechCrunch",
+            "published": "Wed, 22 Jul 2026 18:18:02 +0000",
+            "url": "https://techcrunch.com/2026/07/22/science-corporations-vision-restoring-chip-wins-eu-approval/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Regulation",
+            "importance": 85,
+            "summary": "Science Corporation has received approval from Europe's medical device regulator to sell PRIMA, an implanted chip system that restores vision lost from age-related macular degeneration. The technology has also received a designation from the US Food and Drug Administration toward an expedited regulatory review. The company acquired the technology's developer, Pixium, in 2024 and is preparing to begin commercial procedures in Germany."
+        },
+        "entities": {
+            "people": [
+                "Max Hodak",
+                "Elon Musk",
+                "Murat G\u00fcnel"
+            ],
+            "companies": [
+                "Science Corporation",
+                "TechCrunch",
+                "Neuralink",
+                "Pixium",
+                "Meta"
+            ],
+            "products": [
+                "PRIMA"
+            ],
+            "organizations": [
+                "Europe's medical device regulator",
+                "US Food and Drug Administration",
+                "Yale Medical School's Department of Neurosurgery"
+            ],
+            "places": [
+                "France",
+                "Sydney",
+                "Germany",
+                "Europe",
+                "US"
+            ]
+        },
+        "social": {
+            "x": "Science Corporation has won approval from Europe's medical device regulator to begin selling PRIMA, an implanted chip system designed to restore vision. The company also received a designation from the US FDA toward expedited regulatory review.",
+            "instagram": "Science Corporation has earned regulatory approval in Europe for PRIMA, an implanted chip system designed to restore functional vision to patients with age-related macular degeneration. The system pairs a small eye chip with camera-equipped glasses. Science Corporation also received a US FDA designation aimed at expediting regulatory review for two rare kinds of blindness.",
+            "facebook": "Science Corporation has received approval from Europe's medical device regulator to begin selling PRIMA, a device that restores vision for patients with age-related macular degeneration. The treatment involves implanting a small chip in the eye that pairs with camera-equipped glasses. The company also received a designation from the US FDA toward an expedited review.",
+            "linkedin": "Science Corporation has received regulatory approval in Europe to commercialize PRIMA, an eye-implanted chip system that restores vision for age-related macular degeneration patients. The company, which acquired original technology developer Pixium in 2024, has also secured an FDA designation aimed at expedited regulatory review in the United States."
+        },
+        "hashtags": [
+            "MedTech",
+            "BrainComputerInterface",
+            "ScienceCorporation",
+            "VisionRestoration",
+            "HealthcareTech",
+            "MedicalDevices"
+        ],
+        "media": {
+            "provider": "Wikimedia",
+            "type": "image",
+            "query": "Science Corporation",
+            "title": "Computer Science Corporation building in Mindspace, Hyderabad.jpg",
+            "description": "Computer Science Corporation building in Mindspace IT park, Hyderabad",
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Computer_Science_Corporation_building_in_Mindspace%2C_Hyderabad.jpg",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Computer_Science_Corporation_building_in_Mindspace%2C_Hyderabad.jpg/1920px-Computer_Science_Corporation_building_in_Mindspace%2C_Hyderabad.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Computer_Science_Corporation_building_in_Mindspace,_Hyderabad.jpg",
+            "mime_type": "image/jpeg",
+            "width": 6000,
+            "height": 4000,
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+            "credit": "iMahesh",
+            "score": 95,
+            "status": "found"
+        }
     }
 ]
