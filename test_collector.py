@@ -1,9 +1,11 @@
 from media.intelligence.brief import (
     create_editorial_brief,
 )
+
 from media.intelligence.router import (
-    select_media_providers,
+    build_media_assignments,
 )
+
 from media.intelligence.collector import (
     collect_candidates,
 )
@@ -50,28 +52,45 @@ brief = create_editorial_brief(
     analysis,
 )
 
-provider_names = select_media_providers(
+assignments = build_media_assignments(
     brief
 )
 
-print("Editorial brief:")
+print("\n=== Editorial Brief ===\n")
 print(brief)
 
-print("\nSelected provider names:")
-print(provider_names)
+print("\n=== Media Assignments ===\n")
+
+for assignment in assignments:
+    print(assignment)
 
 candidates = collect_candidates(
     article=article,
     analysis=analysis,
     brief=brief,
-    provider_names=provider_names,
+    assignments=assignments,
 )
 
-print("\nFirst three candidates:")
+print("\n=== Top Candidates ===\n")
 
-for candidate in candidates[:3]:
+for candidate in candidates[:5]:
+
     print("-" * 80)
-    print("Provider:", candidate.get("provider"))
-    print("Title:", candidate.get("title"))
-    print("Image URL:", candidate.get("image_url"))
-    print("Score:", candidate.get("score"))
+    print(
+        f"Provider : {candidate.get('provider')}"
+    )
+    print(
+        f"Target   : {candidate.get('target')}"
+    )
+    print(
+        f"Query    : {candidate.get('query')}"
+    )
+    print(
+        f"Score    : {candidate.get('score')}"
+    )
+    print(
+        f"Title    : {candidate.get('title')}"
+    )
+    print(
+        f"Reason   : {candidate.get('query_reason')}"
+    )

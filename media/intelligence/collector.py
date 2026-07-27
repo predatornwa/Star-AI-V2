@@ -7,43 +7,56 @@ def collect_candidates(
     article: dict,
     analysis: dict,
     brief: dict,
-    provider_names: list[str],
+    assignments: list[dict],
 ) -> list[dict]:
     """
     Collect real media candidates from registered providers.
 
-    The editorial brief determines which providers should be
-    considered, while the existing article and analysis objects
-    are passed to Version 1-compatible providers.
+    Each assignment tells a provider exactly
+    what media it should retrieve.
     """
 
     candidates: list[dict] = []
+
     providers_contacted = 0
     providers_skipped = 0
     providers_failed = 0
 
     print("\n=== Media Intelligence Collector ===\n")
 
-    for provider_name in provider_names:
-        provider = get_provider(provider_name)
+    for assignment in assignments:
+
+        provider_name = assignment.get(
+            "provider",
+            "",
+        )
+
+        provider = get_provider(
+            provider_name
+        )
 
         if provider is None:
+
             print(
                 f"Skipping {provider_name}: "
                 "provider is not registered."
             )
+
             providers_skipped += 1
             continue
 
         try:
+
             if not provider.can_handle(
                 article,
                 analysis,
             ):
+
                 print(
                     f"Skipping {provider_name}: "
                     "provider cannot handle this story."
                 )
+
                 providers_skipped += 1
                 continue
 
@@ -52,18 +65,34 @@ def collect_candidates(
                 f"{provider_name}"
             )
 
+            print(
+                f"Target: "
+                f"{assignment.get('target')}"
+            )
+
+            print(
+                f"Media Type: "
+                f"{assignment.get('media_type')}"
+            )
+
             providers_contacted += 1
 
             results = provider.search(
+                assignment,
                 article,
                 analysis,
             )
 
-            if not isinstance(results, list):
+            if not isinstance(
+                results,
+                list,
+            ):
+
                 print(
-                    f"{provider_name} returned an "
-                    "invalid result type."
+                    f"{provider_name} returned "
+                    "an invalid result."
                 )
+
                 providers_failed += 1
                 continue
 
@@ -73,7 +102,9 @@ def collect_candidates(
                 if isinstance(result, dict)
             ]
 
-            candidates.extend(valid_results)
+            candidates.extend(
+                valid_results
+            )
 
             print(
                 f"{provider_name} returned "
@@ -81,18 +112,31 @@ def collect_candidates(
             )
 
         except Exception as error:
+
             providers_failed += 1
 
             print(
-                f"{provider_name} collection failed: "
+                f"{provider_name} failed: "
                 f"{error}"
             )
 
     print("\nCollector Summary")
     print("-" * 40)
-    print(f"Providers contacted: {providers_contacted}")
-    print(f"Providers skipped: {providers_skipped}")
-    print(f"Providers failed: {providers_failed}")
-    print(f"Total candidates: {len(candidates)}")
+    print(
+        f"Providers contacted: "
+        f"{providers_contacted}"
+    )
+    print(
+        f"Providers skipped: "
+        f"{providers_skipped}"
+    )
+    print(
+        f"Providers failed: "
+        f"{providers_failed}"
+    )
+    print(
+        f"Total candidates: "
+        f"{len(candidates)}"
+    )
 
     return candidates

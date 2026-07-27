@@ -1,22 +1,22 @@
 from __future__ import annotations
 
-from typing import List
 
-
-def select_media_providers(
+def build_media_assignments(
     brief: dict,
-) -> List[str]:
+) -> list[dict]:
     """
-    Decide which media providers should be
-    used for this story.
+    Build an ordered list of media assignments.
 
-    This function DOES NOT search.
-
-    It only returns provider names in the
-    order they should be queried.
+    Each assignment tells the Media Intelligence
+    Engine exactly what a provider should fetch.
     """
 
-    providers = []
+    assignments = []
+
+    subject = (
+        brief.get("subject", "")
+        .strip()
+    )
 
     topic = (
         brief.get("topic", "")
@@ -30,58 +30,49 @@ def select_media_providers(
         .strip()
     )
 
-    preferred = brief.get(
-        "preferred_sources",
-        [],
+    priority = 1
+
+    # -------------------------------------------------
+    # Image assignment
+    # -------------------------------------------------
+
+    assignments.append(
+        {
+            "provider": "Wikimedia",
+            "media_type": "image",
+            "target": subject,
+            "priority": priority,
+        }
     )
 
-    # Always try official sources first
-    providers.extend(preferred)
+    priority += 1
 
-    # Topic routing
-    if "space" in topic:
+    # -------------------------------------------------
+    # Video assignment
+    # -------------------------------------------------
 
-        providers.append("NASA")
+    if any(
+        keyword in story_type
+        for keyword in [
+            "movie",
+            "film",
+            "trailer",
+            "sports",
+            "match",
+            "launch",
+            "announcement",
+        ]
+    ):
 
-        providers.append("ESA")
+        assignments.append(
+            {
+                "provider": "YouTube",
+                "media_type": "video",
+                "target": subject,
+                "priority": priority,
+            }
+        )
 
-    elif "technology" in topic:
+        priority += 1
 
-        providers.append("Google")
-
-        providers.append("Apple")
-
-        providers.append("Microsoft")
-
-        providers.append("OpenAI")
-
-    elif "sports" in topic:
-
-        providers.append("Official Sports")
-
-    elif "movie" in story_type:
-
-        providers.append("Official Studio")
-
-    # Always keep Wikimedia
-    # as the final fallback.
-    providers.append("Wikimedia")
-
-    # Remove duplicates while
-    # preserving order.
-    seen = set()
-
-    ordered = []
-
-    for provider in providers:
-
-        key = provider.lower()
-
-        if key in seen:
-            continue
-
-        seen.add(key)
-
-        ordered.append(provider)
-
-    return ordered
+    return assignments

@@ -6,14 +6,15 @@ from typing import Any
 
 import requests
 
+from media.intelligence.query_planner import build_query_plan
 from media.providers.base import MediaProvider
-from media.query_builder import build_media_queries
+
 
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
 
 REQUEST_HEADERS = {
     "User-Agent": (
-        "StarAI/1.0 "
+        "StarAI/2.0 "
         "(Automated Newsroom)"
     )
 }
@@ -33,11 +34,16 @@ BLOCKED_WORDS = {
     "chart",
     "flag",
     "signature",
+    "autograph",
     "coat of arms",
 }
 
 
 def _strip_html(value: Any) -> str:
+    """
+    Remove HTML tags and decode HTML entities
+    from Wikimedia metadata values.
+    """
 
     if not value:
         return ""
@@ -45,87 +51,138 @@ def _strip_html(value: Any) -> str:
     if isinstance(value, dict):
         value = value.get("value", "")
 
-    value = str(value)
+    text = str(value)
 
-    value = re.sub(
+    text = re.sub(
         r"<[^>]+>",
         "",
-        value,
+        text,
     )
 
-    return html.unescape(value).strip()
+    return html.unescape(text).strip()
 
 
-def _metadata_value(metadata, key):
-
+def _metadata_value(
+    metadata: dict,
+    key: str,
+) -> str:
     return _strip_html(
         metadata.get(key, {})
     )
 
 
 def _candidate_score(
-    title,
-    mime,
-    width,
-    height,
-    query,
-):
+    title: str,
+    description: str,
+    mime_type: str,
+    width: int,
+    height: int,
+    query: str,
+    target: str,
+) -> int:
+    """
+    Calculate a basic relevance and quality score
+    for a Wikimedia image candidate.
+    """
 
-    score = 60
+    score = 50
 
-    title_lower = title.lower()
+    title_lower = title.casefold()
+    description_lower = description.casefold()
+    query_lower = query.casefold()
+    target_lower = target.casefold()
 
     query_words = {
-
-        word.lower()
-
+        word.casefold()
         for word in re.findall(
             r"[A-Za-z0-9]+",
             query,
         )
-
         if len(word) >= 3
+    }
 
+    target_words = {
+        word.casefold()
+        for word in re.findall(
+            r"[A-Za-z0-9]+",
+            target,
+        )
+        if len(word) >= 3
     }
 
     title_words = set(
-
         re.findall(
             r"[A-Za-z0-9]+",
             title_lower,
         )
+    )
 
+    description_words = set(
+        re.findall(
+            r"[A-Za-z0-9]+",
+            description_lower,
+        )
+    )
+
+    title_query_overlap = len(
+        query_words.intersection(title_words)
+    )
+
+    title_target_overlap = len(
+        target_words.intersection(title_words)
+    )
+
+    description_target_overlap = len(
+        target_words.intersection(description_words)
     )
 
     score += min(
-        len(query_words & title_words) * 5,
+        title_query_overlap * 5,
         20,
     )
 
-    if mime == "image/jpeg":
-        score += 8
+    score += min(
+        title_target_overlap * 8,
+        24,
+    )
 
-    if width >= 1200:
-        score += 8
+    score += min(
+        description_target_overlap * 3,
+        12,
+    )
 
+    if target_lower and target_lower in title_lower:
+        score += 20
+
+    elif target_lower and target_lower in description_lower:
+        score += 10
+
+    if query_lower and query_lower in title_lower:
+        score += 10
+
+    if mime_type == "image/jpeg":
+        score += 6
+
+    if width >= 2000:
+        score += 10
+    elif width >= 1200:
+        score += 7
     elif width >= 800:
-        score += 5
+        score += 4
 
-    if height >= 600:
-        score += 5
+    if height >= 1000:
+        score += 6
+    elif height >= 600:
+        score += 3
 
-    if width > height:
+    if height >= width:
         score += 4
 
     if any(
-
-        word in title_lower
-
-        for word in BLOCKED_WORDS
-
+        blocked_word in title_lower
+        for blocked_word in BLOCKED_WORDS
     ):
-
-        score -= 18
+        score -= 30
 
     return max(
         0,
@@ -134,293 +191,450 @@ def _candidate_score(
 
 
 class WikimediaProvider(MediaProvider):
-
     name = "Wikimedia"
 
     def can_handle(
         self,
-        article,
-        analysis,
-    ):
-
-        return (
-
-            analysis["media"]["preferred_type"]
-
-            == "image"
-
+        article: dict,
+        analysis: dict,
+    ) -> bool:
+        media = analysis.get(
+            "media",
+            {},
         )
+
+        preferred_type = str(
+            media.get(
+                "preferred_type",
+                "image",
+            )
+        ).strip().casefold()
+
+        return preferred_type == "image"
 
     def _search_query(
         self,
-        query,
-    ):
-
+        query: str,
+    ) -> dict:
         params = {
-
             "action": "query",
-
             "format": "json",
-
             "generator": "search",
-
             "gsrnamespace": 6,
-
             "gsrsearch": query,
-
             "gsrlimit": 10,
-
             "prop": "imageinfo|info",
-
             "iiprop": (
                 "url|mime|size|mediatype|extmetadata"
             ),
-
             "iiurlwidth": 1600,
-
             "inprop": "url",
-
             "origin": "*",
-
         }
 
         response = requests.get(
-
             WIKIMEDIA_API_URL,
-
             headers=REQUEST_HEADERS,
-
             params=params,
-
             timeout=30,
-
         )
 
         response.raise_for_status()
 
         return response.json()
 
-    def search(
+    def _build_brief(
         self,
-        article,
-        analysis,
-    ):
-
-        queries = build_media_queries(
-            article,
-            analysis,
+        assignment: dict,
+        article: dict,
+        analysis: dict,
+    ) -> dict:
+        article_analysis = analysis.get(
+            "article",
+            {},
         )
 
-        for query in queries:
+        target = str(
+            assignment.get(
+                "target",
+                "",
+            )
+        ).strip()
+
+        if not target:
+            target = str(
+                article.get(
+                    "title",
+                    "",
+                )
+            ).strip()
+
+        return {
+            "subject": target,
+            "topic": str(
+                article_analysis.get(
+                    "topic",
+                    "",
+                )
+            ).strip(),
+            "story_type": str(
+                article_analysis.get(
+                    "story_type",
+                    "",
+                )
+            ).strip(),
+            "asset_type": str(
+                assignment.get(
+                    "media_type",
+                    "image",
+                )
+            ).strip().casefold(),
+            "preferred_sources": [],
+            "entities": analysis.get(
+                "entities",
+                {},
+            ),
+        }
+
+    def _build_candidate(
+        self,
+        page: dict,
+        info: dict,
+        query: str,
+        target: str,
+        plan: dict,
+        assignment: dict,
+    ) -> dict | None:
+        if info.get("mediatype") != "BITMAP":
+            return None
+
+        mime_type = str(
+            info.get("mime", "")
+        )
+
+        if mime_type not in ALLOWED_MIME_TYPES:
+            return None
+
+        image_url = str(
+            info.get("url", "")
+        ).strip()
+
+        if not image_url:
+            return None
+
+        width = int(
+            info.get("width") or 0
+        )
+
+        height = int(
+            info.get("height") or 0
+        )
+
+        if width < 600 or height < 400:
+            return None
+
+        metadata = info.get(
+            "extmetadata",
+            {},
+        )
+
+        title = str(
+            page.get(
+                "title",
+                "",
+            )
+        ).removeprefix("File:").strip()
+
+        description = (
+            _metadata_value(
+                metadata,
+                "ImageDescription",
+            )
+            or title
+        )
+
+        license_name = (
+            _metadata_value(
+                metadata,
+                "LicenseShortName",
+            )
+            or _metadata_value(
+                metadata,
+                "License",
+            )
+            or "Unknown"
+        )
+
+        credit = (
+            _metadata_value(
+                metadata,
+                "Artist",
+            )
+            or _metadata_value(
+                metadata,
+                "Credit",
+            )
+            or "Wikimedia Commons contributor"
+        )
+
+        score = _candidate_score(
+            title=title,
+            description=description,
+            mime_type=mime_type,
+            width=width,
+            height=height,
+            query=query,
+            target=target,
+        )
+
+        return {
+            "provider": self.name,
+            "type": "image",
+            "media_type": assignment.get(
+                "media_type",
+                "image",
+            ),
+            "target": target,
+            "assignment_priority": assignment.get(
+                "priority",
+            ),
+            "query": query,
+            "query_priority": plan.get(
+                "priority",
+            ),
+            "query_reason": plan.get(
+                "reason",
+                "",
+            ),
+            "title": title,
+            "description": description,
+            "image_url": image_url,
+            "thumbnail": info.get(
+                "thumburl",
+                image_url,
+            ),
+            "page_url": page.get(
+                "fullurl",
+                "",
+            ),
+            "mime_type": mime_type,
+            "width": width,
+            "height": height,
+            "license": license_name,
+            "license_url": _metadata_value(
+                metadata,
+                "LicenseUrl",
+            ),
+            "usage_terms": _metadata_value(
+                metadata,
+                "UsageTerms",
+            ),
+            "credit": credit,
+            "score": score,
+            "status": "found",
+        }
+
+    def search(
+        self,
+        assignment: dict,
+        article: dict,
+        analysis: dict,
+    ) -> list[dict]:
+        """
+        Execute a Wikimedia image assignment using
+        the Version 2 editorial query planner.
+        """
+
+        media_type = str(
+            assignment.get(
+                "media_type",
+                "image",
+            )
+        ).strip().casefold()
+
+        if media_type != "image":
+            print(
+                "Wikimedia skipped: "
+                f"unsupported media type '{media_type}'."
+            )
+            return []
+
+        brief = self._build_brief(
+            assignment=assignment,
+            article=article,
+            analysis=analysis,
+        )
+
+        target = brief["subject"]
+
+        query_plan = build_query_plan(
+            brief
+        )
+
+        if not query_plan:
+            print(
+                "Wikimedia skipped: "
+                "the query planner returned no queries."
+            )
+            return []
+
+        print(
+            f"Wikimedia assignment target: {target}"
+        )
+
+        all_candidates: list[dict] = []
+
+        for plan in query_plan:
+            query = str(
+                plan.get(
+                    "query",
+                    "",
+                )
+            ).strip()
+
+            if not query:
+                continue
 
             print(
                 f"Trying Wikimedia query: {query}"
             )
 
-            try:
+            print(
+                f"Reason: "
+                f"{plan.get('reason', 'Not specified')}"
+            )
 
+            try:
                 payload = self._search_query(
                     query
                 )
 
-            except Exception as error:
-
-                print(error)
-
+            except requests.RequestException as error:
+                print(
+                    f"Wikimedia request failed: {error}"
+                )
                 continue
 
-            pages = payload.get(
-                "query",
-                {},
-            ).get(
-                "pages",
-                {},
+            except ValueError as error:
+                print(
+                    "Wikimedia returned invalid JSON: "
+                    f"{error}"
+                )
+                continue
+
+            pages = (
+                payload.get(
+                    "query",
+                    {},
+                )
+                .get(
+                    "pages",
+                    {},
+                )
             )
 
             if not pages:
                 continue
 
-            candidates = []
+            query_candidates: list[dict] = []
 
             for page in pages.values():
-
-                imageinfo = page.get(
+                image_info_list = page.get(
                     "imageinfo",
                     [],
                 )
 
-                if not imageinfo:
+                if not image_info_list:
                     continue
 
-                info = imageinfo[0]
-
-                if (
-
-                    info.get("mediatype")
-
-                    != "BITMAP"
-
-                ):
-
-                    continue
-
-                if (
-
-                    info.get("mime")
-
-                    not in ALLOWED_MIME_TYPES
-
-                ):
-
-                    continue
-
-                image_url = info.get("url")
-
-                if not image_url:
-                    continue
-
-                width = int(
-                    info.get("width") or 0
+                candidate = self._build_candidate(
+                    page=page,
+                    info=image_info_list[0],
+                    query=query,
+                    target=target,
+                    plan=plan,
+                    assignment=assignment,
                 )
 
-                height = int(
-                    info.get("height") or 0
-                )
-
-                if width < 600 or height < 400:
-                    continue
-
-                metadata = info.get(
-                    "extmetadata",
-                    {},
-                )
-
-                title = (
-
-                    page.get(
-                        "title",
-                        "",
+                if candidate is not None:
+                    query_candidates.append(
+                        candidate
                     )
 
-                    .replace(
-                        "File:",
-                        "",
-                    )
+            if not query_candidates:
+                continue
 
-                    .strip()
+            query_candidates.sort(
+                key=lambda candidate: candidate[
+                    "score"
+                ],
+                reverse=True,
+            )
 
-                )
+            best_query_score = query_candidates[0][
+                "score"
+            ]
 
-                candidates.append(
+            print(
+                f"Wikimedia found "
+                f"{len(query_candidates)} candidates "
+                f"for this query."
+            )
 
-                    {
+            all_candidates.extend(
+                query_candidates
+            )
 
-                        "provider": self.name,
-
-                        "type": "image",
-
-                        "query": query,
-
-                        "title": title,
-
-                        "description": _metadata_value(
-                            metadata,
-                            "ImageDescription",
-                        )
-                        or title,
-
-                        "image_url": image_url,
-
-                        "thumbnail": info.get(
-                            "thumburl",
-                            image_url,
-                        ),
-
-                        "page_url": page.get(
-                            "fullurl",
-                            "",
-                        ),
-
-                        "mime_type": info.get(
-                            "mime"
-                        ),
-
-                        "width": width,
-
-                        "height": height,
-
-                        "license": (
-
-                            _metadata_value(
-                                metadata,
-                                "LicenseShortName",
-                            )
-
-                            or "Unknown"
-
-                        ),
-
-                        "license_url": _metadata_value(
-                            metadata,
-                            "LicenseUrl",
-                        ),
-
-                        "usage_terms": _metadata_value(
-                            metadata,
-                            "UsageTerms",
-                        ),
-
-                        "credit": (
-
-                            _metadata_value(
-                                metadata,
-                                "Artist",
-                            )
-
-                            or "Wikimedia Commons"
-
-                        ),
-
-                        "score": _candidate_score(
-
-                            title,
-
-                            info.get("mime"),
-
-                            width,
-
-                            height,
-
-                            query,
-
-                        ),
-
-                        "status": "found",
-
-                    }
-
-                )
-
-            if candidates:
-
-                candidates.sort(
-
-                    key=lambda x: x["score"],
-
-                    reverse=True,
-
-                )
-
+            if best_query_score >= 85:
                 print(
-
-                    f"Found {len(candidates)} candidates."
-
+                    "Strong Wikimedia result found. "
+                    "Stopping query fallback."
                 )
+                break
 
-                return candidates
+        if not all_candidates:
+            print(
+                "No Wikimedia image found."
+            )
+            return []
 
-        print(
-            "No Wikimedia image found."
+        deduplicated: dict[str, dict] = {}
+
+        for candidate in all_candidates:
+            key = (
+                candidate.get("image_url")
+                or candidate.get("page_url")
+                or candidate.get("title")
+            )
+
+            if not key:
+                continue
+
+            existing = deduplicated.get(
+                key
+            )
+
+            if (
+                existing is None
+                or candidate["score"]
+                > existing["score"]
+            ):
+                deduplicated[key] = candidate
+
+        final_candidates = list(
+            deduplicated.values()
         )
 
-        return []
+        final_candidates.sort(
+            key=lambda candidate: candidate[
+                "score"
+            ],
+            reverse=True,
+        )
+
+        print(
+            f"Wikimedia returned "
+            f"{len(final_candidates)} unique candidates."
+        )
+
+        return final_candidates

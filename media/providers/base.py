@@ -2,6 +2,13 @@ from abc import ABC, abstractmethod
 
 
 class MediaProvider(ABC):
+    """
+    Base class for every media provider.
+
+    Every provider must implement the same
+    interface so the Media Intelligence
+    Engine can communicate with it.
+    """
 
     name = "Provider"
 
@@ -11,16 +18,33 @@ class MediaProvider(ABC):
         article,
         analysis,
     ):
+        """
+        Return True if this provider
+        can handle the current story.
+        """
         pass
 
     @abstractmethod
     def search(
         self,
+        assignment,
         article,
         analysis,
     ):
         """
-        Returns a list of candidates.
+        Execute a media assignment and
+        return a list of candidates.
+
+        Example assignment:
+
+        {
+            "provider": "Wikimedia",
+            "media_type": "image",
+            "target": "FireSat",
+            "priority": 1,
+        }
+
+        Returns:
 
         [
             {
@@ -28,7 +52,7 @@ class MediaProvider(ABC):
                 "title": "...",
                 "image_url": "...",
                 "page_url": "...",
-                "score": 90
+                "score": 90,
             }
         ]
         """

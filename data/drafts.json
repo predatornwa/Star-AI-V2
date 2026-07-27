@@ -1736,5 +1736,77 @@
             "score": 95,
             "status": "found"
         }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "not_found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 37,
+            "title": "Yope raises $12.3M to build a private social network without algorithms or ads",
+            "source": "TechCrunch",
+            "published": "Wed, 22 Jul 2026 18:13:58 +0000",
+            "url": "https://techcrunch.com/2026/07/22/yope-raises-12-3m-to-build-a-private-social-network-without-algorithms-or-ads/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Company News",
+            "importance": 70,
+            "summary": "Private social platform Yope has raised $12.3 million in a seed funding round led by Northzone, bringing its total funding to $20 million. The app provides an algorithm-free, ad-free experience focused on private micro-communities of real-life friends and family. Yope plans to use the capital to expand features, grow its 35-person team, and establish an office in the United States."
+        },
+        "entities": {
+            "people": [
+                "Bahram Ismailau",
+                "Paul Rudkouski",
+                "P\u00e4r-J\u00f6rgen P\u00e4rson"
+            ],
+            "companies": [
+                "Yope",
+                "Northzone",
+                "Inovo",
+                "Redseed",
+                "Geek Ventures",
+                "Meta",
+                "TechCrunch",
+                "Spotify",
+                "Klarna"
+            ],
+            "products": [
+                "Facebook",
+                "TikTok",
+                "Snapchat",
+                "Instagram",
+                "X",
+                "Myspace"
+            ],
+            "organizations": [],
+            "places": [
+                "London",
+                "United States"
+            ]
+        },
+        "social": {
+            "x": "Startup Yope has raised $12.3M in a seed round led by Northzone to expand its algorithm-free, ad-free private social networking app. The platform focuses on private micro communities for friends and family, reaching nearly 15M registered users.",
+            "instagram": "Private social networking app Yope has raised $12.3 million in seed funding in a round led by Northzone, bringing its total funding to $20 million. Designed without ads or algorithmic feeds, Yope focuses on private micro communities where friends and family can interact through shared photos, videos, and messages. The startup, led by CEO Bahram Ismailau, plans to use the funding to grow its team, expand features, and open an office in the United States.",
+            "facebook": "Yope has raised $12.3 million in seed funding led by venture firm Northzone to build a private social network without ads or algorithms. Unlike public entertainment platforms, Yope relies on private groups for friends and family to share photos, videos, and messages. The app now reports nearly 15 million registered users and plans to expand its team and open a U.S. office.",
+            "linkedin": "Private social platform Yope has secured $12.3 million in seed funding led by Northzone, with participation from Inovo, Redseed, and Geek Ventures, bringing total funding to $20 million. Operating without algorithms or ad-supported models, Yope focuses on private micro-communities, custom profiles, and subscription-based monetization. The company, which reports nearly 15 million registered users, plans to use the new capital to expand its product offerings, grow its 35-person team, and establish a U.S. office."
+        },
+        "hashtags": [
+            "SocialMedia",
+            "VentureCapital",
+            "Startups",
+            "TechNews",
+            "Funding",
+            "Yope"
+        ],
+        "media": {
+            "provider": null,
+            "query": "Yope social media app co-founder Bahram Ismailau",
+            "preferred_type": "image",
+            "priority": "official",
+            "status": "not_found"
+        }
     }
 ]
