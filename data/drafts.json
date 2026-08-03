@@ -2056,5 +2056,144 @@
                 "Trusted source (Wikimedia)"
             ]
         }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "not_found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 41,
+            "title": "What happens when you try to chop a photon in half?",
+            "source": "Ars Technica",
+            "published": "Wed, 22 Jul 2026 14:17:08 +0000",
+            "url": "https://arstechnica.com/science/2026/07/what-happens-when-you-try-to-chop-a-photon-in-half/"
+        },
+        "analysis": {
+            "topic": "Science",
+            "story_type": "Research",
+            "importance": 65,
+            "summary": "A trio of Norwegian physicists investigated what occurs when a perfect mirror is suddenly removed while a photon is mid-reflection. Under normal circumstances, light interactions are linear, making the division or combination of photons rare without high-intensity sources like lasers. However, the sudden removal of a mirror during reflection constitutes a nonlinear event."
+        },
+        "entities": {
+            "people": [],
+            "companies": [],
+            "products": [],
+            "organizations": [],
+            "places": []
+        },
+        "social": {
+            "x": "What happens if you pull away a mirror while a single photon is mid-reflection? Norwegian physicists explored this unique nonlinear event in optics.",
+            "instagram": "A photon is a single particle of light, but because it is an extended object, dividing it is far from simple. Norwegian physicists investigated what happens when a perfect mirror is yanked away in the middle of a photon's reflection.",
+            "facebook": "Can you split a photon in half? While photons usually interact linearly without dividing or combining, research by Norwegian physicists explores what happens when a mirror is suddenly removed during a photon's reflection.",
+            "linkedin": "New research by Norwegian physicists explores the mechanics of light when a mirror is removed mid-reflection. While photon division typically requires nonlinear processes or high-intensity lasers, this scenario presents a distinct nonlinear phenomenon."
+        },
+        "hashtags": [
+            "Physics",
+            "QuantumPhysics",
+            "Optics",
+            "Science",
+            "Photons"
+        ],
+        "media": {
+            "provider": null,
+            "query": "abstract light reflection photon optics illustration",
+            "preferred_type": "image",
+            "priority": "illustration",
+            "status": "not_found"
+        }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 42,
+            "title": "Samsung unveils new Galaxy Z8 foldables and Galaxy Watches, available August 7",
+            "source": "Ars Technica",
+            "published": "Wed, 22 Jul 2026 13:58:24 +0000",
+            "url": "https://arstechnica.com/gadgets/2026/07/samsung-unveils-new-galaxy-z8-foldables-and-galaxy-watches-available-august-7/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Product Launch",
+            "importance": 80,
+            "summary": "Samsung has introduced its 2026 foldable lineup, featuring the new Z Fold 8 Ultra, a wide-body Z Fold 8, a thinner Z Flip 8, and two smartwatches. Preorders open today ahead of the official August 7 availability. Component shortages have driven up prices across the line, making the new models more expensive."
+        },
+        "entities": {
+            "people": [],
+            "companies": [
+                "Samsung"
+            ],
+            "products": [
+                "Galaxy Z8",
+                "Galaxy Watches",
+                "Z Fold 8 Ultra",
+                "Galaxy Z Fold 7",
+                "Z Fold 8",
+                "Z Flip 8"
+            ],
+            "organizations": [],
+            "places": []
+        },
+        "social": {
+            "x": "Samsung has revealed its 2026 foldable lineup, featuring the Z Fold 8 Ultra, a wide-body Z Fold 8, and a thinner Z Flip 8. Preorders begin today ahead of the August 7 launch, though component shortages have driven up prices.",
+            "instagram": "Samsung has officially revealed its 2026 foldable lineup. The new release includes three foldable devices\u2014the top-of-the-line Z Fold 8 Ultra, a new wide-body Z Fold 8, and a thinner Z Flip 8\u2014along with two smartwatches. Preorders open today ahead of an August 7 launch, with component shortages making the lineup more expensive.",
+            "facebook": "Samsung has unveiled its 2026 line of foldables and smartwatches, available August 7. The new lineup features the flagship Z Fold 8 Ultra, a wide-body Z Fold 8, a thinner Z Flip 8, and two smartwatches. Preorders open today, though prices are higher this year due to component shortages.",
+            "linkedin": "Samsung has announced its 2026 hardware release, expanding its foldable lineup to three models alongside two new smartwatches. The lineup includes the Z Fold 8 Ultra, a new wide-body Z Fold 8 tailored for media consumption, and a slimmer Z Flip 8. Preorders open today prior to an August 7 release date."
+        },
+        "hashtags": [
+            "Samsung",
+            "GalaxyZ8",
+            "FoldablePhones",
+            "TechNews",
+            "Smartwatches"
+        ],
+        "media": {
+            "provider": "Wikimedia",
+            "type": "image",
+            "media_type": "image",
+            "target": "Galaxy Z8",
+            "assignment_priority": 1,
+            "query": "Galaxy Z8",
+            "query_priority": 2,
+            "query_reason": "Exact primary editorial subject",
+            "title": "MACS J1149 5+2223 (weic2522b).jpg",
+            "description": "This image shows a portion of the galaxy cluster MACS J1149.5+2223, as seen by Webb\u2019s Near-Infrared Camera (NIRCam). With Webb\u2019s excellent sensitivity to infrared light and the hours of exposure time combined in this image, distant galaxies (red colours) are brought out of the darkness. Other galaxies glow strongly from the abundance of light they radiate.These observations come from the CANUCS survey (#1208, PI: C. J. Willott). The survey employed Webb\u2019s advanced instruments, including NIRCam, NIRISS and NIRSpec, to capture detailed images and spectra of massive galaxy clusters in infrared light. Astronomers could then study low-mass galaxies in these early clusters at early stages of evolution. Because of how Webb\u2019s instruments work, for each cluster the survey targeted both the cluster\u2019s centre, where the brightest and largest galaxies are gathered, and a \u201cparallel field\u201d of a neighbouring area within the cluster. This image features one of these parallel fields.Researchers studying the data from the CANUCS survey uncovered a distant galaxy, named CANUCS-LRD-z8.6, in this parallel field. The galaxy is extremely distant (seen only 570 million years after the Big Bang) and the team\u2019s research revealed that it hosts a supermassive black hole that is unusually large for such an early stage in the Universe. This result challenges existing theories about the formation of galaxies and black holes in the early Universe.[Image description: An image of many glowing galaxies in deep space, in various shapes and colours, on a black background. There are some large, blue spiral galaxies, some large and pale white elliptical galaxies, and many orange and red, medium-sized galaxies. Even smaller galaxies, down to tiny faint spots, appear in all these colours.]",
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/MACS_J1149_5%2B2223_%28weic2522b%29.jpg",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/MACS_J1149_5%2B2223_%28weic2522b%29.jpg/1920px-MACS_J1149_5%2B2223_%28weic2522b%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:MACS_J1149_5%2B2223_(weic2522b).jpg",
+            "mime_type": "image/jpeg",
+            "width": 3597,
+            "height": 3624,
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0",
+            "usage_terms": "Creative Commons Attribution 4.0",
+            "credit": "ESA/Webb, NASA & CSA, G. Rihtar\u0161i\u010d (University of Ljubljana, FMF), R. Tripodi (University of Ljubljana, FMF)",
+            "score": 79,
+            "status": "found",
+            "base_score": 0,
+            "subject_score": 20,
+            "quality_score": 0,
+            "resolution_score": 13,
+            "source_score": 5,
+            "editorial_score": 38,
+            "score_breakdown": {
+                "base": 0,
+                "subject": 20,
+                "quality": 0,
+                "resolution": 13,
+                "source": 5
+            },
+            "reasons": [
+                "Partial primary subject match",
+                "Very high resolution",
+                "Portrait orientation",
+                "Trusted source (Wikimedia)"
+            ]
+        }
     }
 ]
