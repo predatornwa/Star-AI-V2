@@ -61,6 +61,44 @@ def _select_subject(
     organizations: list[str],
     people: list[str],
 ) -> str:
+    """
+    Select the editorial subject.
+
+    Preference order:
+
+    1. Entity mentioned in the article title.
+    2. Product
+    3. Company
+    4. Organization
+    5. Person
+    6. Article title
+    """
+
+    title = str(
+        article.get(
+            "title",
+            "",
+        )
+    ).casefold()
+
+    candidates = (
+        products
+        + companies
+        + organizations
+        + people
+    )
+
+    # Prefer entities that actually
+    # appear in the headline.
+
+    for entity in candidates:
+
+        if entity.casefold() in title:
+
+            return entity
+
+    # Fallback order.
+
     if products:
         return products[0]
 
@@ -73,7 +111,12 @@ def _select_subject(
     if people:
         return people[0]
 
-    return str(article.get("title", "")).strip()
+    return str(
+        article.get(
+            "title",
+            "",
+        )
+    ).strip()
 
 
 def _preferred_sources(

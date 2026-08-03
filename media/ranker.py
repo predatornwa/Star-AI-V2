@@ -1,283 +1,168 @@
 from __future__ import annotations
 
 """
-Star AI Media Judge
+Star AI Editorial Judge
 
-Evaluates media candidates returned by every provider
-and chooses the best editorial asset.
-
-Version 2
-
-This module is provider-independent.
-Every provider (Wikimedia, YouTube, NASA,
-ESA, Google, etc.) sends candidates here.
+Coordinates all ranking modules and produces
+the final editorial decision.
 """
 
+from media.ranking.subject import (
+    score_subject_match,
+)
 
-OFFICIAL_CHANNELS = {
+from media.ranking.quality import (
+    score_editorial_quality,
+)
 
-    "NASA",
+from media.ranking.resolution import (
+    score_resolution,
+)
 
-    "ESA",
+from media.ranking.source import (
+    score_source,
+)
 
-    "SpaceX",
-
-    "Google",
-
-    "OpenAI",
-
-    "Apple",
-
-    "Microsoft",
-
-    "Netflix",
-
-    "Warner Bros.",
-
-    "Disney",
-
-    "Marvel",
-
-    "PlayStation",
-
-    "Xbox",
-
-    "Premier League",
-
-    "UEFA",
-
-    "Formula 1",
-
-}
-
-
-LOW_VALUE_WORDS = {
-
-    "logo",
-
-    "icon",
-
-    "diagram",
-
-    "chart",
-
-    "map",
-
-    "flag",
-
-    "symbol",
-
-    "screenshot",
-
-    "thumbnail",
-
-}
-
-
-HIGH_VALUE_WORDS = {
-
-    "official",
-
-    "press",
-
-    "launch",
-
-    "mission",
-
-    "satellite",
-
-    "portrait",
-
-    "photo",
-
-}
-
-
-def _contains_any(
-    text: str,
-    words: set[str],
-) -> bool:
-
-    text = text.casefold()
-
-    return any(
-
-        word.casefold() in text
-
-        for word in words
-
-    )
+from media.ranking.filter import (
+    filter_candidates,
+)
 
 
 def score_candidate(
     candidate: dict,
-) -> int:
+    editorial_focus: dict,
+) -> dict:
     """
-    Calculate the final editorial score.
+    Calculate the complete editorial score
+    for one candidate.
     """
 
-    score = int(
-        candidate.get(
-            "score",
-            0,
+    candidate = dict(candidate)
+
+    base_score = 0
+
+    subject_score, subject_reasons = (
+        score_subject_match(
+            candidate,
+            editorial_focus,
         )
     )
 
-    title = str(
-        candidate.get(
-            "title",
-            "",
+    quality_score, quality_reasons = (
+        score_editorial_quality(
+            candidate,
         )
     )
 
-    description = str(
-        candidate.get(
-            "description",
-            "",
+    resolution_score, resolution_reasons = (
+        score_resolution(
+            candidate,
         )
     )
 
-    combined = (
-        title
-        + " "
-        + description
-    )
-
-    channel = str(
-        candidate.get(
-            "channel",
-            "",
+    source_score, source_reasons = (
+        score_source(
+            candidate,
         )
     )
 
-    width = int(
-        candidate.get(
-            "width",
-            0,
-        )
+    editorial_score = (
+        base_score
+        + subject_score
+        + quality_score
+        + resolution_score
+        + source_score
     )
 
-    height = int(
-        candidate.get(
-            "height",
-            0,
-        )
+    candidate["base_score"] = base_score
+
+    candidate["subject_score"] = (
+        subject_score
     )
 
-    # ---------------------------------
-    # Official publisher bonus
-    # ---------------------------------
-
-    if channel in OFFICIAL_CHANNELS:
-
-        score += 20
-
-    # ---------------------------------
-    # Good editorial keywords
-    # ---------------------------------
-
-    if _contains_any(
-        combined,
-        HIGH_VALUE_WORDS,
-    ):
-
-        score += 10
-
-    # ---------------------------------
-    # Bad editorial keywords
-    # ---------------------------------
-
-    if _contains_any(
-        combined,
-        LOW_VALUE_WORDS,
-    ):
-
-        score -= 25
-
-    # ---------------------------------
-    # Resolution bonus
-    # ---------------------------------
-
-    if width >= 2000:
-
-        score += 8
-
-    elif width >= 1200:
-
-        score += 5
-
-    elif width >= 800:
-
-        score += 2
-
-    # ---------------------------------
-    # Portrait bonus
-    # ---------------------------------
-
-    if height > width:
-
-        score += 3
-
-    return max(
-        0,
-        min(
-            score,
-            100,
-        ),
+    candidate["quality_score"] = (
+        quality_score
     )
+
+    candidate["resolution_score"] = (
+        resolution_score
+    )
+
+    candidate["source_score"] = (
+        source_score
+    )
+
+    candidate["editorial_score"] = min(
+        editorial_score,
+        100,
+    )
+
+    candidate["score_breakdown"] = {
+        "base": base_score,
+        "subject": subject_score,
+        "quality": quality_score,
+        "resolution": resolution_score,
+        "source": source_score,
+    }
+
+    candidate["reasons"] = (
+        subject_reasons
+        + quality_reasons
+        + resolution_reasons
+        + source_reasons
+    )
+
+    return candidate
 
 
 def rank_candidates(
     candidates: list[dict],
+    editorial_focus: dict,
 ) -> list[dict]:
     """
-    Score every candidate and
-    return them sorted.
+    Rank every candidate using all
+    editorial judges.
     """
 
     ranked = []
 
     for candidate in candidates:
 
-        candidate = dict(candidate)
-
-        candidate[
-            "editorial_score"
-        ] = score_candidate(
-            candidate
-        )
-
         ranked.append(
-            candidate
+            score_candidate(
+                candidate,
+                editorial_focus,
+            )
         )
 
     ranked.sort(
-
         key=lambda c: c[
             "editorial_score"
         ],
-
         reverse=True,
-
     )
 
-    return ranked
+    filtered = filter_candidates(
+        ranked
+    )
+
+    return filtered
 
 
 def choose_best(
     candidates: list[dict],
+    editorial_focus: dict,
 ):
     """
-    Return the highest ranked
-    editorial candidate.
+    Return the highest ranked candidate.
     """
 
-    if not candidates:
-
-        return None
-
     ranked = rank_candidates(
-        candidates
+        candidates,
+        editorial_focus,
     )
 
-    return ranked[0] 
+    if not ranked:
+        return None
+
+    return ranked[0]

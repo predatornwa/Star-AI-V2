@@ -10,6 +10,13 @@ from media.intelligence.collector import (
     collect_candidates,
 )
 
+from media.intelligence.editorial_focus import (
+    build_editorial_focus,
+)
+
+from media.ranker import (
+    rank_candidates,
+)
 
 article = {
     "title": (
@@ -71,9 +78,20 @@ candidates = collect_candidates(
     assignments=assignments,
 )
 
-print("\n=== Top Candidates ===\n")
+editorial_focus = build_editorial_focus(
+    article=article,
+    analysis=analysis,
+    brief=brief,
+)
 
-for candidate in candidates[:5]:
+ranked = rank_candidates(
+    candidates,
+    editorial_focus,
+)
+
+print("\n=== Top Ranked Candidates ===\n")
+
+for candidate in ranked[:5]:
 
     print("-" * 80)
     print(
@@ -86,11 +104,13 @@ for candidate in candidates[:5]:
         f"Query    : {candidate.get('query')}"
     )
     print(
-        f"Score    : {candidate.get('score')}"
-    )
+    f"Editorial Score : "
+    f"{candidate.get('editorial_score')}"
+)
     print(
         f"Title    : {candidate.get('title')}"
     )
     print(
-        f"Reason   : {candidate.get('query_reason')}"
-    )
+    f"Reasons  : "
+    f"{candidate.get('reasons')}"
+)

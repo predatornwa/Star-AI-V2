@@ -6,7 +6,9 @@ from database.database import (
 
 from ai.gemini_engine import analyze_article
 from data.draft_manager import save_draft
-from media.media_router import MediaRouter
+from media.intelligence.pipeline import (
+    run_media_pipeline,
+)
 from publisher.publisher_router import PublisherRouter
 
 
@@ -15,7 +17,7 @@ class Newsroom:
     MINIMUM_IMPORTANCE = 60
 
     def __init__(self):
-        self.media_router = MediaRouter()
+
         self.publisher_router = PublisherRouter()
 
     def run(self):
@@ -59,10 +61,10 @@ class Newsroom:
 
         print("\nSearching for media...")
 
-        media_result = self.media_router.search(
-            article,
-            result,
-        )
+        media_result = run_media_pipeline(
+    article=article,
+    analysis=result,
+)
 
         if media_result:
 

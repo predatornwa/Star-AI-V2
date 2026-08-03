@@ -93,8 +93,6 @@ def build_editorial_focus(
 
     ignored_entities: list[str] = []
 
-    # The article publisher should not influence media
-    # searches unless it is genuinely the primary subject.
     publisher_is_subject = (
         publisher
         and brief_subject
@@ -103,6 +101,7 @@ def build_editorial_focus(
     )
 
     if publisher and not publisher_is_subject:
+
         ignored_entities.append(publisher)
 
         companies = _remove_entity(
@@ -115,22 +114,25 @@ def build_editorial_focus(
             publisher,
         )
 
-    # Prefer a named product or asset, followed by a person,
-    # organization, company, and finally the brief subject.
-    if products:
-        primary_subject = products[0]
+    # Keep the subject selected by the Editorial Brief.
+    primary_subject = brief_subject
 
-    elif people:
-        primary_subject = people[0]
+    if not primary_subject:
 
-    elif organizations:
-        primary_subject = organizations[0]
+        if products:
+            primary_subject = products[0]
 
-    elif companies:
-        primary_subject = companies[0]
+        elif companies:
+            primary_subject = companies[0]
 
-    else:
-        primary_subject = brief_subject
+        elif organizations:
+            primary_subject = organizations[0]
+
+        elif people:
+            primary_subject = people[0]
+
+        else:
+            primary_subject = ""
 
     secondary_candidates = (
         companies
@@ -145,6 +147,7 @@ def build_editorial_focus(
     primary_key = primary_subject.casefold()
 
     for entity in secondary_candidates:
+
         entity_key = entity.casefold()
 
         if entity_key == primary_key:

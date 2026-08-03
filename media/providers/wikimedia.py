@@ -8,6 +8,10 @@ import requests
 
 from media.intelligence.query_planner import build_query_plan
 from media.providers.base import MediaProvider
+from media.ranker import rank_candidates
+from media.intelligence.editorial_focus import (
+    build_editorial_focus,
+)
 
 
 WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php"
@@ -465,10 +469,37 @@ class WikimediaProvider(MediaProvider):
             analysis=analysis,
         )
 
-        target = brief["subject"]
+        editorial_focus = build_editorial_focus(
+            article=article,
+            analysis=analysis,
+            brief=brief,
+        )
+
+        target = editorial_focus[
+            "primary_subject"
+        ]
+
+        print("\nEditorial Focus")
+        print("-" * 40)
+
+        print(
+            f"Primary Subject : "
+            f"{editorial_focus['primary_subject']}"
+        )
+
+        print(
+            f"Publisher : "
+            f"{editorial_focus['publisher']}"
+        )
+
+        print(
+            f"Ignored : "
+            f"{editorial_focus['ignored_entities']}"
+        )
 
         query_plan = build_query_plan(
-            brief
+            brief,
+            editorial_focus,
         )
 
         if not query_plan:
@@ -621,19 +652,81 @@ class WikimediaProvider(MediaProvider):
             ):
                 deduplicated[key] = candidate
 
+        # -----------------------------------------
+        # Convert to list
+        # -----------------------------------------
+
         final_candidates = list(
             deduplicated.values()
         )
 
-        final_candidates.sort(
-            key=lambda candidate: candidate[
-                "score"
-            ],
-            reverse=True,
+        # -----------------------------------------
+        # Editorial Judge
+        # -----------------------------------------
+
+        print(
+            "\nRunning Editorial Judge..."
+        )
+
+        final_candidates = rank_candidates(
+            final_candidates,
+            editorial_focus,
         )
 
         print(
-            f"Wikimedia returned "
+            f"Editorial Judge ranked "
+            f"{len(final_candidates)} candidates."
+        )
+
+        if not final_candidates:
+            print(
+                "\nEditorial Judge rejected every Wikimedia candidate."
+            )
+            print(
+                "Trying another provider..."
+            )
+            return []
+
+        best = final_candidates[0]
+
+        print("\nBest Candidate")
+        print("-" * 50)
+
+        print(
+            f"Title : {best.get('title')}"
+        )
+        print(
+            f"Provider : {best.get('provider')}"
+        )
+        print(
+            f"Editorial Score : "
+            f"{best.get('editorial_score')}"
+        )
+
+        print("\nScore Breakdown")
+
+        breakdown = best.get(
+            "score_breakdown",
+            {},
+        )
+
+        for key, value in breakdown.items():
+            print(
+                f"  {key:<12}: {value}"
+            )
+
+        print("\nReasons")
+
+        for reason in best.get(
+            "reasons",
+            [],
+        ):
+            print(
+                f"  ✓ {reason}"
+            )
+
+        print(
+            f"\nWikimedia returned "
             f"{len(final_candidates)} unique candidates."
         )
 

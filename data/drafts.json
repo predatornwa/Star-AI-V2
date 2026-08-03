@@ -1808,5 +1808,253 @@
             "priority": "official",
             "status": "not_found"
         }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 38,
+            "title": "Menlo Ventures\u2019 Matt Murphy explains why Anthropic is winning (and it\u2019s not the model)",
+            "source": "TechCrunch",
+            "published": "Wed, 22 Jul 2026 18:02:57 +0000",
+            "url": "https://techcrunch.com/video/menlo-ventures-matt-murphy-explains-why-anthropic-is-winning-and-its-not-the-model/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Company News",
+            "importance": 75,
+            "summary": "Anthropic reached a $47 billion revenue run rate by May, up from $9 billion in 2025, according to Menlo Ventures investor Matt Murphy. Menlo led Anthropic's $500 million Series D funding round after backing the company prior to its launch. Murphy discussed the company's growth on TechCrunch's Equity podcast with Julie Bort."
+        },
+        "entities": {
+            "people": [
+                "Matt Murphy",
+                "Julie Bort"
+            ],
+            "companies": [
+                "Anthropic",
+                "Menlo Ventures",
+                "TechCrunch",
+                "YouTube",
+                "Apple",
+                "Overcast",
+                "Spotify",
+                "X",
+                "Threads"
+            ],
+            "products": [
+                "Equity"
+            ],
+            "organizations": [],
+            "places": []
+        },
+        "social": {
+            "x": "Anthropic reached a $47 billion revenue run rate by May, up from $9 billion in 2025. On TechCrunch's Equity podcast, Menlo Ventures investor Matt Murphy discusses leading Anthropic's $500M Series D and its rapid growth trajectory.",
+            "instagram": "Menlo Ventures partner Matt Murphy joined TechCrunch's Equity podcast with Julie Bort to discuss backing Anthropic. The company reached a $47 billion revenue run rate by May, rising from $9 billion in 2025. Menlo led Anthropic's $500 million Series D round after investing in the firm prior to its launch.",
+            "facebook": "Anthropic has reported rapid growth, reaching a $47 billion revenue run rate by May, compared to $9 billion in 2025. On a recent episode of TechCrunch's Equity podcast, Menlo Ventures' Matt Murphy joined Julie Bort to talk about leading Anthropic's $500 million Series D round.",
+            "linkedin": "In a recent episode of TechCrunch's Equity podcast, Menlo Ventures investor Matt Murphy spoke with Julie Bort about Anthropic's trajectory. Anthropic reached a $47 billion revenue run rate by May, up from $9 billion in 2025, following Menlo's lead investment in its $500 million Series D round."
+        },
+        "hashtags": [
+            "Anthropic",
+            "MenloVentures",
+            "TechCrunch",
+            "EquityPodcast",
+            "VentureCapital",
+            "StartupGrowth"
+        ],
+        "media": {
+            "provider": "Wikimedia",
+            "type": "image",
+            "media_type": "image",
+            "target": "Equity",
+            "assignment_priority": 1,
+            "query": "Equity official",
+            "query_priority": 1,
+            "query_reason": "Primary subject combined with official-source intent",
+            "title": "USDA Equity Convening (20240925-USDA-OSEC-PAS-0748).jpg",
+            "description": "Deputy Secretary of Agriculture Xochitl Torres Small and USDA staff and employees applaud members of the Equity Commission during the USDA Equity Convening on Wednesday, September 25, 2024, at the USDA Headquarters, Washington D.C. The goal of the Equity Convening was to raise awareness of how USDA has reduced barriers to access to its programs and services for all Americans for generations to come.\nThe Equity Convening was also held to celebrate and actively educate and engage the Departments stakeholders and partners so that they too recognize the depth of the USDA\u2019s commitment, give credit for what the Department has been able to accomplish together with its stakeholders, honor the path they are both on, and build a lasting commitment to maintaining progress that results in new opportunities available as well as changes to the Department that enable it to live up to its name as \u201cthe People\u2019s Department\u201d. (USDA Photo by Paul Sale)",
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/USDA_Equity_Convening_%2820240925-USDA-OSEC-PAS-0748%29.jpg",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/USDA_Equity_Convening_%2820240925-USDA-OSEC-PAS-0748%29.jpg/1920px-USDA_Equity_Convening_%2820240925-USDA-OSEC-PAS-0748%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:USDA_Equity_Convening_(20240925-USDA-OSEC-PAS-0748).jpg",
+            "mime_type": "image/jpeg",
+            "width": 8256,
+            "height": 5504,
+            "license": "Public domain",
+            "license_url": "",
+            "usage_terms": "Public domain",
+            "credit": "USDAgov",
+            "score": 100,
+            "status": "found",
+            "base_score": 0,
+            "subject_score": 48,
+            "quality_score": 10,
+            "resolution_score": 10,
+            "source_score": 5,
+            "editorial_score": 73,
+            "score_breakdown": {
+                "base": 0,
+                "subject": 48,
+                "quality": 10,
+                "resolution": 10,
+                "source": 5
+            },
+            "reasons": [
+                "Primary subject matched",
+                "Matched X",
+                "Contains 'photo'",
+                "Contains 'mission'",
+                "Very high resolution",
+                "Trusted source (Wikimedia)"
+            ]
+        }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "not_found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 39,
+            "title": "Monday.com lays off hundreds to focus on AI",
+            "source": "TechCrunch",
+            "published": "Wed, 22 Jul 2026 17:54:14 +0000",
+            "url": "https://techcrunch.com/2026/07/22/monday-com-lays-off-hundreds-to-focuses-on-ai/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Company News",
+            "importance": 75,
+            "summary": "Monday.com is reducing its headcount by 20%, cutting approximately 630 employees as part of a restructuring plan to focus on its AI Work Platform. The company expects to incur restructuring charges between $45 million and $55 million. The move follows a pivot earlier this year to redesign its product around AI agents working alongside employees."
+        },
+        "entities": {
+            "people": [],
+            "companies": [
+                "Monday.com",
+                "Layoffs.fyi"
+            ],
+            "products": [
+                "AI Work Platform"
+            ],
+            "organizations": [],
+            "places": [
+                "Israel"
+            ]
+        },
+        "social": {
+            "x": "Monday.com is cutting about 630 jobs\u201420% of its workforce\u2014to pivot resources toward its AI Work Platform. The company expects restructuring charges between $45 million and $55 million.",
+            "instagram": "Workplace software provider Monday.com is laying off 20% of its staff, or roughly 630 employees, to support a leaner operating model centered on AI. The company previously redesigned its product around its AI Work Platform, which includes customizable AI agents, workflow automation, and report-generating chatbots. Monday.com expects to incur $45 million to $55 million in restructuring charges.",
+            "facebook": "Monday.com is laying off 20% of its workforce\u2014approximately 630 employees\u2014as part of a restructuring to focus on its AI Work Platform. The Israeli workplace software maker expects restructuring charges of $45 million to $55 million as it joins other tech companies refocusing investments toward artificial intelligence.",
+            "linkedin": "Monday.com has announced a restructuring plan that includes laying off 20% of its workforce, affecting roughly 630 staff members. The decision aims to reallocate resources toward its AI Work Platform, which incorporates workflow automation, customizable AI agents, and no-code app tools. The restructuring is expected to cost between $45 million and $55 million in charges."
+        },
+        "hashtags": [
+            "Mondaycom",
+            "TechLayoffs",
+            "ArtificialIntelligence",
+            "AIWorkPlatform",
+            "TechNews"
+        ],
+        "media": {
+            "provider": null,
+            "query": "Monday.com company logo and branding",
+            "preferred_type": "image",
+            "priority": "official",
+            "status": "not_found"
+        }
+    },
+    {
+        "status": {
+            "analysis": "completed",
+            "media": "found",
+            "publishing": "pending"
+        },
+        "article": {
+            "id": 40,
+            "title": "Google is making it easier to switch from iPhone to Android",
+            "source": "TechCrunch",
+            "published": "Wed, 22 Jul 2026 17:08:03 +0000",
+            "url": "https://techcrunch.com/2026/07/22/google-is-making-it-easier-to-switch-from-iphone-to-android/"
+        },
+        "analysis": {
+            "topic": "Technology",
+            "story_type": "Product Launch",
+            "importance": 75,
+            "summary": "Google has announced a new migration experience built directly into Android 17 to simplify switching from an iPhone to Android. The feature allows users to wirelessly transfer expanded data types, including Wi-Fi credentials, passwords, and eSIMs, without downloading a separate app. The rollout has begun on select Pixel devices as well as Samsung's newly unveiled Galaxy Z Flip8 and Z Fold8 series."
+        },
+        "entities": {
+            "people": [],
+            "companies": [
+                "Google",
+                "Samsung"
+            ],
+            "products": [
+                "Android 17",
+                "iPhone",
+                "Android",
+                "Pixel",
+                "Samsung Galaxy Z Flip8",
+                "Samsung Galaxy Z Fold8"
+            ],
+            "organizations": [],
+            "places": []
+        },
+        "social": {
+            "x": "Google announced a new migration experience built directly into Android 17, allowing iPhone users to wirelessly transfer data\u2014including passwords, Wi-Fi credentials, and eSIMs\u2014without a separate app.",
+            "instagram": "Google is simplifying the switch from iPhone to Android with a new migration feature built into Android 17. Users can now wirelessly transfer photos, messages, passwords, Wi-Fi credentials, and eSIMs without needing a separate app. The rollout has started on select Pixel devices and the new Samsung Galaxy Z Flip8 and Z Fold8.",
+            "facebook": "Switching from iPhone to Android is becoming easier. Google announced a new feature built directly into Android 17 that lets users wirelessly transfer data\u2014like contacts, messages, Wi-Fi credentials, and eSIMs\u2014without downloading a separate app.",
+            "linkedin": "Google has introduced an updated migration experience integrated into Android 17 to lower barriers for users switching from iPhone to Android. The wireless feature supports extensive data types including accounts, Wi-Fi credentials, and eSIMs, and is currently rolling out to select Pixel and Samsung devices."
+        },
+        "hashtags": [
+            "Google",
+            "Android17",
+            "iPhone",
+            "Samsung",
+            "TechNews"
+        ],
+        "media": {
+            "provider": "Wikimedia",
+            "type": "image",
+            "media_type": "image",
+            "target": "iPhone",
+            "assignment_priority": 1,
+            "query": "iPhone official",
+            "query_priority": 1,
+            "query_reason": "Primary subject combined with official-source intent",
+            "title": "Flickr - The U.S. Army - Official Army iPhone app.jpg",
+            "description": "army news app",
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flickr_-_The_U.S._Army_-_Official_Army_iPhone_app.jpg",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flickr_-_The_U.S._Army_-_Official_Army_iPhone_app.jpg/1920px-Flickr_-_The_U.S._Army_-_Official_Army_iPhone_app.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_The_U.S._Army_-_Official_Army_iPhone_app.jpg",
+            "mime_type": "image/jpeg",
+            "width": 2259,
+            "height": 1500,
+            "license": "Public domain",
+            "license_url": "",
+            "usage_terms": "Public domain",
+            "credit": "Todd Lopez",
+            "score": 100,
+            "status": "found",
+            "base_score": 0,
+            "subject_score": 40,
+            "quality_score": 5,
+            "resolution_score": 8,
+            "source_score": 5,
+            "editorial_score": 58,
+            "score_breakdown": {
+                "base": 0,
+                "subject": 40,
+                "quality": 5,
+                "resolution": 8,
+                "source": 5
+            },
+            "reasons": [
+                "Primary subject matched",
+                "Contains 'official'",
+                "High resolution",
+                "Trusted source (Wikimedia)"
+            ]
+        }
     }
 ]

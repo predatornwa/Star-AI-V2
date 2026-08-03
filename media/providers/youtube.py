@@ -1,10 +1,20 @@
+from __future__ import annotations
+
 import os
 
 from dotenv import load_dotenv
 from googleapiclient.discovery import build
 
 from media.providers.base import MediaProvider
-from media.query_builder import build_media_query
+from media.intelligence.brief import (
+    create_editorial_brief,
+)
+from media.intelligence.editorial_focus import (
+    build_editorial_focus,
+)
+from media.intelligence.query_planner import (
+    build_query_plan,
+)
 
 load_dotenv()
 
@@ -18,7 +28,9 @@ class YouTubeProvider(MediaProvider):
         self.youtube = build(
             "youtube",
             "v3",
-            developerKey=os.getenv("YOUTUBE_API_KEY"),
+            developerKey=os.getenv(
+                "YOUTUBE_API_KEY",
+            ),
         )
 
     def can_handle(
@@ -26,60 +38,216 @@ class YouTubeProvider(MediaProvider):
         article,
         analysis,
     ):
+        """
+        The Media Router already decided to
+        assign this request to YouTube.
 
-        media = analysis["media"]
+        Therefore the provider can always
+        handle the assignment.
+        """
 
-        return media["preferred_type"] == "video"
+        return True
 
     def search(
         self,
-        article,
-        analysis,
-    ):
+        assignment: dict,
+        article: dict,
+        analysis: dict,
+    ) -> list[dict]:
+        """
+        Search YouTube using the Version 2
+        editorial query planner.
+        """
 
-        query = build_media_query(
+        media_type = str(
+            assignment.get(
+                "media_type",
+                "",
+            )
+        ).casefold()
+
+        if media_type != "video":
+
+            print(
+                "YouTube skipped: "
+                "assignment is not video."
+            )
+
+            return []
+
+        brief = create_editorial_brief(
             article,
             analysis,
         )
 
-        print(f"YouTube query: {query}")
-
-        request = self.youtube.search().list(
-            part="snippet",
-            q=query,
-            type="video",
-            maxResults=5,
+        editorial_focus = (
+            build_editorial_focus(
+                article=article,
+                analysis=analysis,
+                brief=brief,
+            )
         )
 
-        response = request.execute()
+        query_plan = build_query_plan(
+            brief,
+            editorial_focus,
+        )
 
-        candidates = []
+        if not query_plan:
 
-        for item in response["items"]:
+            print(
+                "YouTube query planner "
+                "returned no queries."
+            )
 
-            snippet = item["snippet"]
+            return []
 
-            candidates.append({
+        print("\nYouTube Search")
+        print("-" * 40)
 
-                "provider": self.name,
+        candidates: list[dict] = []
 
-                "type": "video",
+        seen: set[str] = set()
 
-                "title": snippet["title"],
+        for plan in query_plan:
 
-                "channel": snippet["channelTitle"],
+            query = plan["query"]
+            reason = plan["reason"]
 
-                "thumbnail": snippet["thumbnails"]["high"]["url"],
+            print(
+                f"Trying YouTube query: {query}"
+            )
 
-                "url": (
-                    "https://www.youtube.com/watch?v="
-                    + item["id"]["videoId"]
-                ),
+            print(
+                f"Reason: {reason}"
+            )
 
-                "score": 80,
+            try:
 
-                "status": "candidate",
+                request = (
+                    self.youtube.search()
+                    .list(
+                        part="snippet",
+                        q=query,
+                        type="video",
+                        maxResults=5,
+                    )
+                )
 
-            })
+                response = request.execute()
+
+            except Exception as error:
+
+                print(
+                    "YouTube request failed: "
+                    f"{error}"
+                )
+
+                continue
+
+            for item in response.get(
+                "items",
+                [],
+            ):
+
+                video_id = (
+                    item.get("id", {})
+                    .get("videoId")
+                )
+
+                if (
+                    not video_id
+                    or video_id in seen
+                ):
+                    continue
+
+                seen.add(video_id)
+
+                snippet = item.get(
+                    "snippet",
+                    {},
+                )
+
+                thumbnails = snippet.get(
+                    "thumbnails",
+                    {},
+                )
+
+                thumbnail = ""
+
+                if "high" in thumbnails:
+
+                    thumbnail = thumbnails[
+                        "high"
+                    ]["url"]
+
+                elif "medium" in thumbnails:
+
+                    thumbnail = thumbnails[
+                        "medium"
+                    ]["url"]
+
+                elif "default" in thumbnails:
+
+                    thumbnail = thumbnails[
+                        "default"
+                    ]["url"]
+
+                candidates.append(
+
+                    {
+
+                        "provider": self.name,
+
+                        "type": "video",
+
+                        "target": editorial_focus[
+                            "primary_subject"
+                        ],
+
+                        "query": query,
+
+                        "reason": reason,
+
+                        "title": snippet.get(
+                            "title",
+                            "",
+                        ),
+
+                        "description": snippet.get(
+                            "description",
+                            "",
+                        ),
+
+                        "channel": snippet.get(
+                            "channelTitle",
+                            "",
+                        ),
+
+                        "thumbnail": thumbnail,
+
+                        "page_url": (
+                            "https://www.youtube.com/watch?v="
+                            f"{video_id}"
+                        ),
+
+                        "published_at": snippet.get(
+                            "publishedAt",
+                            "",
+                        ),
+
+                        "score": 80,
+
+                        "status": "candidate",
+
+                    }
+
+                )
+
+        print(
+            f"YouTube returned "
+            f"{len(candidates)} "
+            "unique candidates."
+        )
 
         return candidates
