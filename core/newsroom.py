@@ -16,18 +16,44 @@ class Newsroom:
 
     MINIMUM_IMPORTANCE = 60
 
-    def __init__(self):
-
+    def __init__(
+        self,
+        newsroom: str | None = None,
+    ):
         self.publisher_router = PublisherRouter()
+
+        self.newsroom = (
+            newsroom.strip().lower()
+            if newsroom
+            else None
+        )
 
     def run(self):
 
         initialize_database()
 
-        articles = get_unprocessed_articles(limit=1)
+        # ---------------------------------
+        # Select article by newsroom
+        # ---------------------------------
+
+        articles = get_unprocessed_articles(
+            limit=1,
+            newsroom=self.newsroom,
+        )
 
         if not articles:
-            print("No unprocessed articles found.")
+
+            if self.newsroom:
+                print(
+                    f"No unprocessed articles found "
+                    f"for newsroom: "
+                    f"{self.newsroom.upper()}"
+                )
+            else:
+                print(
+                    "No unprocessed articles found."
+                )
+
             return
 
         article = articles[0]
@@ -35,36 +61,72 @@ class Newsroom:
         print("\n" + "=" * 80)
         print("PROCESSING ARTICLE")
         print("=" * 80)
-        print(article["title"])
 
-        try:
-            result = analyze_article(article)
-
-        except Exception as e:
-            print("\nGemini analysis failed:")
-            print(e)
-            return
-
-        importance = result["article"]["importance"]
-
-        print("\nImportance:", importance)
-
-        if importance < self.MINIMUM_IMPORTANCE:
-
+        if self.newsroom:
             print(
-                f"Article skipped because importance "
-                f"is below {self.MINIMUM_IMPORTANCE}."
+                f"Newsroom: "
+                f"{self.newsroom.upper()}"
             )
 
-            mark_article_processed(article["id"])
+        print(
+            f"Topic: "
+            f"{article.get('topic', 'Unknown')}"
+        )
+
+        print(
+            f"Title: "
+            f"{article['title']}"
+        )
+
+        try:
+            result = analyze_article(
+                article
+            )
+
+        except Exception as e:
+
+            print(
+                "\nGemini analysis failed:"
+            )
+
+            print(e)
+
             return
 
-        print("\nSearching for media...")
+        importance = result[
+            "article"
+        ]["importance"]
+
+        print(
+            "\nImportance:",
+            importance,
+        )
+
+        if (
+            importance
+            < self.MINIMUM_IMPORTANCE
+        ):
+
+            print(
+                f"Article skipped because "
+                f"importance is below "
+                f"{self.MINIMUM_IMPORTANCE}."
+            )
+
+            mark_article_processed(
+                article["id"]
+            )
+
+            return
+
+        print(
+            "\nSearching for media..."
+        )
 
         media_result = run_media_pipeline(
-    article=article,
-    analysis=result,
-)
+            article=article,
+            analysis=result,
+        )
 
         if media_result:
 
@@ -75,13 +137,21 @@ class Newsroom:
 
         else:
 
-            print("No media provider found.")
+            print(
+                "No media provider found."
+            )
 
             media_result = {
                 "provider": None,
-                "query": result["media"]["query"],
-                "preferred_type": result["media"]["preferred_type"],
-                "priority": result["media"]["priority"],
+                "query": result[
+                    "media"
+                ]["query"],
+                "preferred_type": result[
+                    "media"
+                ]["preferred_type"],
+                "priority": result[
+                    "media"
+                ]["priority"],
                 "status": "not_found",
             }
 
@@ -91,7 +161,9 @@ class Newsroom:
 
                 "analysis": "completed",
 
-                "media": media_result["status"],
+                "media": media_result[
+                    "status"
+                ],
 
                 "publishing": "pending",
 
@@ -105,9 +177,21 @@ class Newsroom:
 
                 "source": article["source"],
 
-                "published": article["published"],
+                "published": article[
+                    "published"
+                ],
 
                 "url": article["link"],
+
+                "topic": article.get(
+                    "topic",
+                    "",
+                ),
+
+                "newsroom": article.get(
+                    "newsroom",
+                    "",
+                ),
 
             },
 
@@ -123,26 +207,47 @@ class Newsroom:
 
         }
 
-        save_draft(draft)
+        save_draft(
+            draft
+        )
 
-        print("\nDraft saved successfully.")
+        print(
+            "\nDraft saved successfully."
+        )
 
-        print("\nPublishing...")
+        print(
+            "\nPublishing..."
+        )
 
-        results = self.publisher_router.publish(draft)
+        results = (
+            self.publisher_router.publish(
+                draft
+            )
+        )
 
-        print("\nPublishing Results")
-        print("=" * 80)
+        print(
+            "\nPublishing Results"
+        )
 
-        for result in results:
+        print(
+            "=" * 80
+        )
+
+        for publish_result in results:
 
             print(
-                f"{result['platform']}: "
-                f"{result['status']}"
+                f"{publish_result['platform']}: "
+                f"{publish_result['status']}"
             )
 
-        mark_article_processed(article["id"])
+        mark_article_processed(
+            article["id"]
+        )
 
-        print("\nArticle marked as processed.")
+        print(
+            "\nArticle marked as processed."
+        )
 
-        print("\nNewsroom finished successfully.")
+        print(
+            "\nNewsroom finished successfully."
+        )

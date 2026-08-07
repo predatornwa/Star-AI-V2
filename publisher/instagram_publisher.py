@@ -81,10 +81,10 @@ class InstagramPublisher(Publisher):
         media = draft.get("media", {})
 
         image_url = str(
-            media.get("thumbnail")
-            or media.get("image_url")
-            or ""
-        ).strip()
+    media.get("image_url")
+    or media.get("thumbnail")
+    or ""
+).strip()
 
         if not image_url:
             raise ValueError(
